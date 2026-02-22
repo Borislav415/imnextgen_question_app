@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,
+     initial-scale=1.0"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css" />
+
+    <title>I&M NextGen Academy Questions</title>
+<style>
+  #chat-float, #youtube-float {
+    position: fixed;
+    bottom: 20px;
+    background-color: transparent;
+    color: white;
+    font-size: 24px;
+    padding: 16px 18px;
+    border-radius: 70%;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: background-color 0.3s ease, opacity 0.4s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #chat-float {
+    right: 45px;
+  }
+
+  #youtube-float {
+    right: 120px;
+  }
+
+  #chat-float.visible, #youtube-float.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #chat-float:hover, #youtube-float:hover {
+    background-color: #b7babd;
+  }
+</style>
+
+  </head>
+  <body>
+    <div class="contаiner">
+      <header class="header">
+        <div class="Logo">
+          <img class="header-img" src="logo.png"alt="I&M NextGen Logo"/>
+          <h1>I&M NextGen Academy</h1>
+        </div>
+        <button class="btn btn-large btn-open">Ask a questions</button>
+      </header>
+      <form class="form hidden">
+        <input class="question-text" type="text" placeholder="Ask a questions about your academy..."/>
+        <input class="question-source" type="text" placeholder="Source..."/>
+        <select class="question-category">
+          <option value="">Chose category:</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="javascript">JavaScript</option>
+          <option value="react">React</option>
+          <option value="nextjs">Next.js</option>
+        </select>
+        <button class="btn btn-large btn-post">POST</button>
+      </form>
+      <main class="main">
+        <aside>
+          <ul>
+            <li class="category">
+              <button class="btn btn-all-categories">ALL</button>
+            </li>
+            <li class="category">
+              <button
+                class="btn btn-category"
+                style="background-color: #ff5722">HTMl</button>
+            </li>
+            <li class="category">
+              <button class="btn btn-category"
+                style="background-color: #2196f3">CSS</button>
+            </li>
+            <li class="category">
+              <button
+                class="btn btn-category"
+                style="background-color: #ffeb3b">JavaScript</button>
+            </li>
+            <li class="category">
+              <button
+                class="btn btn-category"
+                style="background-color: #61dafb">React</button>
+            </li>
+            <li class="category">
+              <button
+                class="btn btn-category"
+                style="background-color: #1a1a1a; color: #ffffff">Next.js</button>
+            </li>
+          </ul>
+        </aside>
+
+        <section>
+          <ul class="questions">
+           <li class="question">
+            <p>What is the primary purpose of the HTML language?
+            <a class="source" target="_blank">Alex</a></p>
+            <span class="tag" style="background-color: #ff5722">html</span>
+            </li>
+            <li class="question"><p>How does CSS help in web development?
+            <a class="source" target="_blank">Martin</a></p>
+            <span class="tag" style="background-color: #ffeb3b">css</span>
+           </li>  
+          </ul>
+        </section>
+      </main>
+    </div>
+ </div>
+<!-- <script src="script.js"></script> -->
+<script src="script.js" type="module"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+<a href="https://chat.openai.com/g/g-abc123xyz" id="chat-float">💬</a>
+<a href="https://www.youtube.com/channel/ВАШИЯТ-КАНАЛ-ID" id="youtube-float">▶️</a> 
+
+
+
+
+<script>
+  const chatButton = document.getElementById('chat-float');
+  const youtubeButton = document.getElementById('youtube-float');
+
+  // Показване при зареждане
+  window.addEventListener('load', () => {
+    chatButton.classList.add('visible');
+    youtubeButton.classList.add('visible');
+  });
+
+  // Едновременно отваряне на прозорци
+  chatButton.addEventListener('click', function(e) {
+    e.preventDefault();
+    window.open(
+      'https://chat.openai.com/g/g-abc123xyz',
+      'chatbotWindow',
+      'width=400,height=600,resizable=yes'
+    );
+  });
+
+  youtubeButton.addEventListener('click', function(e) {
+    e.preventDefault();
+    window.open(
+      'https://www.youtube.com/channel/ВАШИЯТ-КАНАЛ-ID',
+      'youtubeWindow',
+      'width=800,height=600,resizable=yes'
+    );
+  });
+
+  // Едновременен timeout при скрол
+  let scrollTimeout;
+  window.addEventListener('scroll', () => {
+    chatButton.classList.add('visible');
+    youtubeButton.classList.add('visible');
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      chatButton.classList.remove('visible');
+      youtubeButton.classList.remove('visible');
+    }, 2000);
+  });
+
+  // Hover ефекти (десктоп)
+  [chatButton, youtubeButton].forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      chatButton.classList.add('visible');
+      youtubeButton.classList.add('visible');
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      chatButton.classList.remove('visible');
+      youtubeButton.classList.remove('visible');
+    });
+  });
+
+  // Touch ефект (мобилно)
+  [chatButton, youtubeButton].forEach(btn => {
+    btn.addEventListener('touchstart', () => {
+      chatButton.classList.add('visible');
+      youtubeButton.classList.add('visible');
+      setTimeout(() => {
+        chatButton.classList.remove('visible');
+        youtubeButton.classList.remove('visible');
+      }, 2000);
+    });
+  });
+
+  // Скриване след 10 секунди от зареждане
+  setTimeout(() => {
+    chatButton.classList.remove('visible');
+    youtubeButton.classList.remove('visible');
+  }, 10000);
+</script>
+
+</div>
+  </body>
+</html>
+    
+
